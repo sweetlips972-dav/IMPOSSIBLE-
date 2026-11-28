@@ -333,6 +333,76 @@ h1.big{font-size:34px;line-height:1.05;margin:2px 0 0}
 .pt{position:fixed;z-index:40;width:12px;height:18px;border-radius:100% 0 100% 0;pointer-events:none;animation:petal 1.25s cubic-bezier(.2,.7,.3,1) both}
 @keyframes petal{0%{opacity:1;transform:translate(-50%,-50%) scale(.3) rotate(0)}70%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy) + 50px)) scale(1.1) rotate(var(--rot))}}
 @media (prefers-reduced-motion:reduce){#app.t-push,#app.t-pop,#app.t-tab{animation:none}.sk{animation:none}.pt{display:none}}
+/* ===== Pictogrammes animés ===== */
+.pic{border-radius:26px;overflow:hidden}
+.pic svg{display:block;width:100%;height:auto}
+.pic .bg{fill:color-mix(in srgb,var(--bg-c,#8338EC) 22%,var(--card,#fff))}
+.pic *{transform-box:fill-box;transform-origin:center}
+.pic .vb{transform-box:view-box}
+.a-bob{animation:pbob 3s ease-in-out infinite}
+.a-spin{animation:pspin 9s linear infinite}
+.a-sway{animation:psway 2.6s ease-in-out infinite alternate}
+.a-twk{animation:ptwk 2s ease-in-out infinite}
+.a-pulse{animation:ppulse 1.6s ease-in-out infinite}
+.a-rise{animation:prise 2.8s ease-out infinite}
+.a-fall{animation:pfall 2.2s ease-in infinite}
+.a-throw{animation:pthrow 3.6s ease-in-out infinite}
+.a-cig{animation:pcig 3.6s ease-in infinite;opacity:0}
+.a-pop4{animation:ppop4 3.6s ease-out infinite;transform:scale(0)}
+.a-dim{animation:pdim 3.6s ease-in-out infinite;opacity:0}
+.a-gone{animation:pgone 3.6s ease-in-out infinite}
+.a-come{animation:pcome 3.6s ease-out infinite;opacity:0}
+.a-fill{animation:pfill 3.6s ease-in-out infinite;transform-origin:50% 100%}
+.a-grow{animation:pgrow 3.6s ease-out infinite;transform-origin:50% 100%}
+.a-sun{animation:psun 3.6s ease-out infinite}
+.a-legA{animation:pleg .7s ease-in-out infinite alternate}
+.a-legB{animation:pleg .7s ease-in-out infinite alternate-reverse}
+.a-ground{animation:pground 1s linear infinite}
+.a-ring{animation:pring 2.4s ease-out infinite;opacity:0}
+.a-meetL{animation:pmeetL 3s ease-in-out infinite;opacity:0}
+.a-meetR{animation:pmeetR 3s ease-in-out infinite;opacity:0}
+.a-launch{animation:plaunch 1.6s ease-in-out infinite}
+.a-flame{animation:pflame .3s ease-in-out infinite alternate;transform-origin:50% 0}
+.a-hop{animation:phop 3.6s ease-in-out infinite}
+.a-wave{animation:pwave 1.4s ease-in-out infinite alternate;transform-origin:0 50%}
+@keyframes pbob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes pspin{to{transform:rotate(360deg)}}
+@keyframes psway{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes ptwk{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+@keyframes ppulse{0%,100%{transform:scale(1)}50%{transform:scale(1.14)}}
+@keyframes prise{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-46px);opacity:0}}
+@keyframes pfall{0%{transform:translateY(-34px);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(44px);opacity:0}}
+@keyframes pthrow{0%{transform:rotate(60deg)}10%{transform:rotate(-70deg)}24%,34%{transform:rotate(5deg)}55%,100%{transform:rotate(60deg)}}
+@keyframes pcig{0%,20%{transform:translate(116px,84px) rotate(0);opacity:0}24%{transform:translate(118px,76px) rotate(0);opacity:1}40%{transform:translate(168px,36px) rotate(240deg);opacity:1}56%{transform:translate(226px,76px) rotate(430deg);opacity:1}62%,100%{transform:translate(230px,98px) rotate(470deg);opacity:0}}
+@keyframes ppop4{0%,56%{transform:scale(0)}66%{transform:scale(1.25)}74%,92%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes pdim{0%,40%{opacity:0}58%,92%{opacity:.85}100%{opacity:0}}
+@keyframes pgone{0%,25%{opacity:1;transform:none}42%,92%{opacity:0;transform:translateX(-30px)}100%{opacity:1;transform:none}}
+@keyframes pcome{0%,40%{opacity:0;transform:translateX(40px)}58%,92%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes pfill{0%{transform:scaleY(.08)}55%,92%{transform:scaleY(1)}100%{transform:scaleY(.08)}}
+@keyframes pgrow{0%,15%{transform:scale(.05)}60%,92%{transform:scale(1)}100%{transform:scale(.05)}}
+@keyframes psun{0%{transform:translateY(46px)}55%,92%{transform:translateY(0)}100%{transform:translateY(46px)}}
+@keyframes pleg{from{transform:rotate(-32deg)}to{transform:rotate(32deg)}}
+@keyframes pground{to{transform:translateX(-60px)}}
+@keyframes pring{0%{transform:scale(.4);opacity:.8}100%{transform:scale(1.9);opacity:0}}
+@keyframes pmeetL{0%{transform:translateX(0);opacity:0}15%{opacity:1}60%{transform:translateX(38px);opacity:1}70%,100%{transform:translateX(38px);opacity:0}}
+@keyframes pmeetR{0%{transform:translateX(0);opacity:0}15%{opacity:1}60%{transform:translateX(-38px);opacity:1}70%,100%{transform:translateX(-38px);opacity:0}}
+@keyframes plaunch{0%,100%{transform:translateY(8px)}50%{transform:translateY(-10px)}}
+@keyframes pflame{from{transform:scaleY(.7)}to{transform:scaleY(1.25)}}
+@keyframes phop{0%{transform:translate(0,0)}10%{transform:translate(20px,-30px)}20%{transform:translate(40px,-14px)}30%{transform:translate(60px,-44px)}40%{transform:translate(80px,-28px)}50%{transform:translate(100px,-58px)}60%,90%{transform:translate(120px,-42px)}100%{transform:translate(120px,-42px);opacity:0}}
+@keyframes pwave{from{transform:skewY(-8deg)}to{transform:skewY(8deg)}}
+/* Choix de l'objectif en pictogrammes */
+.gpicks{display:grid;grid-template-columns:1fr 1fr;gap:16px 14px}
+.gpick{display:flex;flex-direction:column;gap:8px;padding:8px 8px 12px;border-radius:24px;border:1px solid var(--edge);color:var(--ink);text-align:center;background-color:var(--glass);
+ background-image:radial-gradient(120% 70% at 20% -10%,var(--spec),transparent 56%);
+ box-shadow:0 6px 0 var(--lip),0 16px 22px -14px var(--shade),inset 0 2px 0 var(--spec);transition:transform .14s,box-shadow .14s}
+.gpick:active{transform:translateY(5px);box-shadow:0 1px 0 var(--lip)}
+.gpick .art{border:0;box-shadow:none;border-radius:18px;background:none}
+.gpick .gl{font:800 14.5px/1.15 var(--font-d);padding:0 4px;min-height:34px;display:flex;align-items:center;justify-content:center}
+.gpick .pic *{animation-play-state:paused;animation-delay:-2.6s!important}
+.gpick[aria-pressed="true"] .pic *,.gpick:hover .pic *{animation-play-state:running}
+.gpick[aria-pressed="true"]{outline:3px solid var(--g1);outline-offset:2px;background-image:radial-gradient(120% 70% at 20% -10%,var(--spec),transparent 56%),linear-gradient(180deg,color-mix(in srgb,var(--g1) 12%,transparent),transparent)}
+.pic.big{margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){.pic *{animation:none!important}.a-cig{display:none}.a-pop4,.a-come{transform:none;opacity:1}}
 </style>
 </head>
 <body>
@@ -592,7 +662,115 @@ var ADV={
   ['Demander de l’aide','Selon votre objectif, un professionnel (médecin traitant, association, conseiller) peut vous orienter.']],
   aid:['Besoin d’aide ?','Ces conseils sont généraux. Pour un sujet de santé, parlez-en à votre médecin.'],src:[]}
 };
-function art(k){
+
+/* ===== Objectifs supplémentaires (sources : Santé publique France, OMS, services d’aide nationaux) ===== */
+GOALS.alcool='Réduire ou arrêter l’alcool';GOALS.ecrans='Moins d’écrans et de réseaux';GOALS.jeux='Arrêter les jeux d’argent';GOALS.cannabis='Arrêter le cannabis';GOALS.sucre='Moins grignoter, moins de sucre';GOALS.depenses='Dépenser moins';GOALS.bouger='Bouger plus';GOALS.sommeil='Mieux dormir';GOALS.strict='Être moins dur avec moi-même';
+(function(){var g={};['tabac','alcool','ecrans','jeux','cannabis','sucre','alim','depenses','bouger','sommeil','strict','reco','entre'].forEach(function(k){g[k]=GOALS[k]});GOALS=g})();
+var GC={tabac:'coral',alcool:'orange',ecrans:'blue',jeux:'violet',cannabis:'teal',sucre:'orange',alim:'teal',depenses:'blue',bouger:'orange',sommeil:'violet',strict:'coral',reco:'coral',entre:'teal',autre:'violet'};
+STEPS.alcool=['Noter ce que j’ai bu aujourd’hui','Choisir un jour sans alcool cette semaine','Remplacer un verre par une boisson sans alcool','Appeler le 0 980 980 930 ou en parler à mon médecin'];
+STEPS.ecrans=['Regarder mon temps d’écran dans les réglages du téléphone','Couper les notifications d’une application','Laisser mon téléphone hors de la chambre cette nuit','Faire une activité de 15 minutes sans écran'];
+STEPS.jeux=['Fixer par écrit la somme que je ne dépasserai jamais','Supprimer une application ou un compte de jeu','En parler à une personne de confiance','Appeler Joueurs Info Service (09 74 75 13 13)'];
+STEPS.cannabis=['Écrire mes raisons d’arrêter','Repérer quand l’envie vient (heure, lieu, humeur)','Prévoir une activité pour ces moments','Appeler Drogues Info Service (0 800 23 13 13) ou voir mon médecin'];
+STEPS.sucre=['Remplacer une boisson sucrée par de l’eau','Choisir un fruit à la place d’un snack sucré','Manger à table, sans écran','Lire l’étiquette d’un produit que j’achète'];
+STEPS.depenses=['Noter mes dépenses du jour','Attendre 24 heures avant un achat non prévu','Me désabonner d’une newsletter commerciale','Mettre de côté une petite somme'];
+STEPS.bouger=['Marcher 10 minutes','Me lever et marcher 2 minutes après une heure assis','Prendre les escaliers','Faire 5 minutes d’étirements ou d’exercices simples'];
+STEPS.sommeil=['Me lever à l’heure prévue, même après une mauvaise nuit','Éteindre les écrans 2 heures avant de dormir','Rendre ma chambre calme, sombre et fraîche','Éviter un repas lourd le soir'];
+STEPS.strict=['Écrire une chose que j’ai bien faite aujourd’hui','Me parler comme je parlerais à un ami','Faire une pause de 5 minutes, sans culpabiliser','Autoriser une imperfection aujourd’hui'];
+ADV.alcool={t:'Réduire ou arrêter l’alcool',tips:[
+ ['Connaître les repères','Santé publique France et l’Institut national du cancer recommandent : pas plus de 2 verres par jour, pas plus de 10 verres par semaine, et des jours sans alcool. Aucun niveau de consommation n’est sans risque.'],
+ ['Faire le point','Notez ce que vous buvez pendant une semaine. Alcool Info Service propose un test en ligne pour évaluer votre consommation.'],
+ ['Se faire plaisir autrement','Remplacez un verre par une boisson sans alcool que vous aimez. Alcool Info Service propose des recettes de cocktails sans alcool.'],
+ ['Se faire aider','Appelez Alcool Info Service au 0 980 980 930 (tous les jours de 8 h à 2 h, anonyme et non surtaxé), ou parlez-en à votre médecin.'],
+ ['Prudence si vous buvez beaucoup','Si vous buvez beaucoup chaque jour, ne vous arrêtez pas brutalement : parlez-en d’abord à un médecin.']],
+ aid:['Alcool Info Service','0 980 980 930, tous les jours de 8 h à 2 h. Appel anonyme et non surtaxé.'],
+ src:[['Les repères de consommation (sante.fr)','https://www.sante.fr/node/797821'],['4 astuces pour réduire votre consommation (Alcool Info Service)','https://www.alcool-info-service.fr/agir-sur-sa-consommation/comment-reduire-votre-consommation/4-astuces-pour-reduire-votre'],['Comment réduire les risques (Santé publique France)','https://www.santepubliquefrance.fr/alcool/comment-reduire-les-risques-de-la-consommation-dalcool']]};
+ADV.ecrans={t:'Moins d’écrans et de réseaux',tips:[
+ ['Mesurer sans se juger','Les réglages de votre téléphone indiquent le temps passé sur chaque application. Regardez ces chiffres une fois, sans vous reprocher quoi que ce soit.'],
+ ['Couper le superflu','Désactivez les notifications des applications qui vous dérangent. Vous reprenez la main sur les moments où vous regardez votre téléphone.'],
+ ['Protéger les nuits','Un médecin cité par la Caf conseille d’éviter les écrans dans les deux heures avant l’endormissement et de les laisser hors de la chambre.'],
+ ['Prévoir autre chose','Choisissez une activité simple pour les moments où vous prenez votre téléphone par réflexe : marcher, appeler un proche, lire.'],
+ ['En parler si besoin','Si les écrans ou les jeux vidéo prennent trop de place dans votre vie, parlez-en à votre médecin : il peut vous orienter.']],
+ aid:['Besoin d’en parler ?','Ces conseils sont généraux. Si vous avez du mal à vous contrôler, votre médecin peut vous orienter vers une aide adaptée.'],
+ src:[['Prévenir les addictions (sante.fr)','https://www.sante.fr/agir-pour-ma-sante/prevenir-addictions'],['Retrouver une bonne qualité de sommeil malgré les écrans (Caf)','https://caf.fr/allocataires/vies-de-famille/articles/retrouver-une-bonne-qualite-de-sommeil-malgre-les-ecrans'],['Les écrans (Santé publique France)','https://www.santepubliquefrance.fr/les-actualites/grandir-avec-les-ecrans-le-dossier-de-la-sante-en-action-numero-474-de-juillet-septembre-2026']]};
+ADV.jeux={t:'Arrêter les jeux d’argent',tips:[
+ ['Choisir : limiter ou arrêter','Joueurs Info Service vous aide à décider si vous voulez limiter ou arrêter. Si le jeu prend beaucoup de place ou coûte plus que prévu, arrêter est souvent la meilleure option.'],
+ ['Fixer une limite d’argent','Décidez à l’avance d’une somme que vous ne dépasserez jamais, et ne jouez jamais de l’argent destiné aux factures. C’est le premier des conseils de Joueurs Info Service pour garder le contrôle.'],
+ ['S’interdire de jouer','Vous pouvez demander à être interdit de jeux (casinos, sites de jeux en ligne). La démarche est expliquée sur le site de l’Autorité nationale des jeux.'],
+ ['Parler de vos soucis d’argent','Ne restez pas seul avec des difficultés financières : Joueurs Info Service vous oriente pour redresser votre situation.'],
+ ['Se faire aider','Joueurs Info Service : 09 74 75 13 13, tous les jours de 8 h à 2 h, appel anonyme et non surtaxé.']],
+ aid:['Joueurs Info Service','09 74 75 13 13, tous les jours de 8 h à 2 h. Appel anonyme et non surtaxé.'],
+ src:[['Limiter ou arrêter ma pratique du jeu (sante.fr)','https://www.sante.fr/node/7594241'],['5 conseils pour garder le contrôle (Joueurs Info Service)','https://www.joueurs-info-service.fr/content/view/pdf/57523'],['Autorité nationale des jeux','https://www.anj.fr']]};
+ADV.cannabis={t:'Arrêter le cannabis',tips:[
+ ['Écrire vos raisons','Notez ce que vous voulez changer (santé, argent, relations, énergie). Relisez-le quand l’envie revient.'],
+ ['Repérer les moments','Notez quand l’envie vient : heure, lieu, humeur, personnes. Prévoir une autre activité pour ces moments aide à tenir.'],
+ ['Arrêter seul ou accompagné','Il est possible d’arrêter seul, mais cela dépend de votre rapport au produit. Se faire accompagner aide à tenir dans la durée.'],
+ ['Un guide pour arrêter','Drogues Info Service publie un guide d’aide à l’arrêt du cannabis, gratuit en ligne.'],
+ ['Appeler une personne','Drogues Info Service : 0 800 23 13 13, tous les jours de 8 h à 2 h, appel anonyme et gratuit. Les jeunes peuvent aussi consulter une consultation jeunes consommateurs.']],
+ aid:['Drogues Info Service','0 800 23 13 13, tous les jours de 8 h à 2 h. Appel anonyme et gratuit. Écoute Cannabis : 0 980 980 940.'],
+ src:[['Lutter contre le cannabis (info.gouv.fr)','https://www.info.gouv.fr/grand-dossier/lutter-contre-le-cannabis'],['Guide d’aide à l’arrêt du cannabis (Drogues Info Service)','https://www.drogues-info-service.fr/A-lire-a-voir/Notices/Guide-d-aide-a-l-arret-du-cannabis'],['Drogues Info Service','https://www.drogues-info-service.fr']]};
+ADV.sucre={t:'Moins grignoter, moins de sucre',tips:[
+ ['Privilégier l’eau','Manger Bouger indique que l’eau est la seule boisson recommandée. Elle peut aussi venir du thé ou du café sans sucre, ou d’une infusion.'],
+ ['Limiter le sucré et l’ultra-transformé','Santé publique France conseille de limiter les boissons sucrées, les produits sucrés et ultra-transformés, et les produits avec un Nutri-Score D ou E.'],
+ ['Se méfier de l’écran','Devant la télévision ou l’ordinateur, on grignote plus facilement des produits gras, salés ou sucrés. Mangez à table, sans écran.'],
+ ['Des repas rythmés','Trois repas par jour aident à limiter le grignotage entre les repas.'],
+ ['Rester doux avec vous','Réduisez peu à peu, sans vous interdire tout. Une envie qui revient n’est pas un échec.']],
+ aid:['Manger Bouger','Des conseils et des idées de recettes sur mangerbouger.fr, le site de Santé publique France.'],
+ src:[['Réduire les boissons sucrées, aliments gras, sucrés, salés (sante.fr)','https://www.sante.fr/node/1869521'],['Comment éviter le grignotage entre les repas ? (sante.fr)','https://www.sante.fr/node/799655'],['Manger Bouger','https://www.mangerbouger.fr']]};
+ADV.depenses={t:'Dépenser moins',tips:[
+ ['Fixer un budget qui vous convient','Ne le prévoyez pas trop serré : prévoyez un petit plaisir de temps en temps, sinon un budget trop strict peut vous pousser à dépenser plus.'],
+ ['Faire une liste','Avant d’acheter, notez ce dont vous avez besoin et tenez-vous-y.'],
+ ['Attendre 24 heures','Pour un achat non prévu, attendez 24 heures. L’institut national de la consommation conseille cette règle contre les achats impulsifs.'],
+ ['Limiter les tentations','Désabonnez-vous des newsletters commerciales et supprimez les applications de vente qui vous tentent.'],
+ ['Se faire conseiller gratuitement','Les Points Conseil Budget, labellisés par l’État, proposent des conseils gratuits, confidentiels et personnalisés pour gérer son budget.']],
+ aid:['Points Conseil Budget','Un service gratuit labellisé par l’État pour mieux gérer son budget et prévenir le surendettement. Annuaire sur solidarites.gouv.fr.'],
+ src:[['Stop aux achats impulsifs (INC)','https://www.inc-conso.fr/content/stop-aux-achats-impulsifs-reprenez-le-controle-de-votre-consommation'],['Point conseil budget (ministère des Solidarités)','https://solidarites.gouv.fr/point-conseil-budget-pcb']]};
+ADV.bouger={t:'Bouger plus',tips:[
+ ['Toute activité compte','L’OMS rappelle que toute quantité d’activité physique vaut mieux qu’aucune, et que plus, c’est mieux.'],
+ ['Un objectif pour les adultes','L’OMS recommande aux adultes 150 à 300 minutes d’activité modérée par semaine. Commencez bien en dessous et augmentez peu à peu.'],
+ ['Bouger dans la journée','Marcher, aller à vélo, prendre les escaliers : tout compte, au travail comme pour se déplacer.'],
+ ['Moins de temps assis','Levez-vous et marchez quelques minutes après un long moment assis.'],
+ ['Demander conseil','Si vous avez une maladie ou un doute, demandez l’avis de votre médecin avant de reprendre une activité.']],
+ aid:['Votre médecin','Il peut vous conseiller une activité adaptée à votre situation.'],
+ src:[['Lignes directrices de l’OMS sur l’activité physique et la sédentarité','https://www.who.int/europe/fr/publications/i/item/9789240014886'],['Activité physique et santé (sante.fr)','https://www.sante.fr/node/1134664']]};
+ADV.sommeil={t:'Mieux dormir',tips:[
+ ['Des horaires réguliers','Se coucher et surtout se lever à heures fixes aide l’horloge biologique, selon l’Institut national du sommeil et de la vigilance.'],
+ ['Une chambre calme, sombre et fraîche','Une température agréable, de l’obscurité et du calme favorisent l’endormissement.'],
+ ['Éloigner les écrans','Évitez les écrans dans les deux heures avant de dormir et laissez-les hors de la chambre.'],
+ ['Un dîner léger','Évitez les repas trop gras ou trop lourds le soir.'],
+ ['Consulter si besoin','Si vos nuits restent mauvaises, parlez-en à votre médecin. Évitez les astuces des réseaux sociaux sans preuve.']],
+ aid:['Votre médecin','En cas de difficultés de sommeil qui durent, un médecin peut chercher la cause et vous orienter.'],
+ src:[['Sommeil : le tri des astuces par l’Inserm (sante.fr)','https://www.sante.fr/node/19896539'],['Écrans et sommeil (Caf)','https://caf.fr/allocataires/vies-de-famille/articles/retrouver-une-bonne-qualite-de-sommeil-malgre-les-ecrans'],['Sommeil (Santé publique France)','https://www.santepubliquefrance.fr/sommeil/les-enjeux-de-sante']]};
+ADV.strict={t:'Être moins dur avec moi-même',tips:[
+ ['Viser le progrès, pas la perfection','Un pas imparfait vaut mieux qu’un pas jamais fait. Autorisez-vous une imperfection par jour.'],
+ ['Vous parler comme à un ami','Quand vous vous critiquez, demandez-vous ce que vous diriez à un ami dans la même situation.'],
+ ['Célébrer les petits pas','Notez chaque soir une chose que vous avez bien faite, même toute petite.'],
+ ['Se reposer fait partie du chemin','Une pause n’est pas un échec. Elle vous aide à continuer.'],
+ ['Parler à un professionnel','Si cette exigence vous pèse beaucoup, parlez-en à votre médecin ou à un psychologue. Le dispositif Mon soutien psy permet des séances remboursées par l’Assurance Maladie.']],
+ aid:['Mon soutien psy','Des séances avec un psychologue partenaire, remboursées par l’Assurance Maladie. Informations sur monsoutienpsy.sante.gouv.fr.'],
+ src:[['Le remboursement des séances de psychologues (sante.fr)','https://www.sante.fr/node/7240885']]};
+
+var SK='#FFC9A3';
+function pr(x,y,b){return '<g><rect x="'+(x-15)+'" y="'+(y+14)+'" width="30" height="50" rx="14" fill="'+b+'"/><circle cx="'+x+'" cy="'+y+'" r="13" fill="'+SK+'"/><path d="M'+(x-13)+' '+(y-2)+'a13 13 0 0 1 26 0c-6-6-20-6-26 0z" fill="#3B2A5A"/></g>'}
+function star(x,y,d){return '<path class="a-twk" style="animation-delay:'+d+'s" transform="translate('+x+' '+y+')" d="M0-7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFD23F"/>'}
+var PIC={
+tabac:pr(80,58,'#8338EC')+'<g class="vb a-throw" style="transform-origin:92px 84px"><rect x="90" y="79" width="28" height="9" rx="4.5" fill="'+SK+'"/></g><g class="vb a-cig"><rect width="24" height="5" rx="2.5" fill="#fff"/><rect width="7" height="5" rx="2" fill="#FF9F1C"/></g><rect x="214" y="80" width="34" height="42" rx="6" fill="#3A86FF"/><path d="M222 88v26M231 88v26M240 88v26" stroke="#fff" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><rect x="210" y="72" width="42" height="9" rx="4" fill="#2A63C9"/><g class="a-pop4"><circle cx="150" cy="38" r="17" fill="#2EC4B6"/><path d="M141 38l6 6 12-12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>'+star(40,36,0)+star(268,40,.8),
+alcool:'<g class="a-gone"><path d="M66 50h46v62a6 6 0 0 1-6 6H72a6 6 0 0 1-6-6z" fill="#FFB347"/><path d="M112 62h12a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6h-12" fill="none" stroke="#FFB347" stroke-width="7"/><circle cx="78" cy="48" r="9" fill="#fff"/><circle cx="92" cy="44" r="10" fill="#fff"/><circle cx="106" cy="49" r="8" fill="#fff"/><path d="M58 40l66 78" stroke="#FF6B6B" stroke-width="7" stroke-linecap="round"/></g><path d="M178 38h56l-6 74a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7z" fill="#fff" fill-opacity=".7"/><rect class="a-fill" x="184" y="62" width="44" height="52" rx="4" fill="#4FC3F7"/><circle class="a-rise" cx="198" cy="100" r="3" fill="#fff"/><circle class="a-rise" style="animation-delay:.9s" cx="214" cy="104" r="2.5" fill="#fff"/><circle class="a-rise" style="animation-delay:1.7s" cx="206" cy="96" r="2" fill="#fff"/><g class="a-pop4"><circle cx="262" cy="46" r="15" fill="#2EC4B6"/><path d="M254 46l6 6 11-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>',
+ecrans:'<g class="a-sway"><rect x="112" y="16" width="62" height="106" rx="12" fill="#1B1B3A"/><rect x="118" y="26" width="50" height="86" rx="6" fill="#EAF2FF"/><g><rect x="123" y="32" width="12" height="12" rx="3" fill="#FF6B6B"/><rect x="139" y="32" width="12" height="12" rx="3" fill="#3A86FF"/><rect x="155" y="32" width="8" height="12" rx="3" fill="#FFD23F"/><rect x="123" y="50" width="12" height="12" rx="3" fill="#2EC4B6"/><rect x="139" y="50" width="12" height="12" rx="3" fill="#8338EC"/><rect x="155" y="50" width="8" height="12" rx="3" fill="#FF9F1C"/></g><rect class="a-dim" x="118" y="26" width="50" height="86" rx="6" fill="#1B1B3A"/></g><circle class="a-rise" cx="106" cy="30" r="8" fill="#FF6B6B"/><circle class="a-rise" style="animation-delay:1s" cx="182" cy="40" r="7" fill="#FF6B6B"/><circle class="a-rise" style="animation-delay:1.8s" cx="96" cy="60" r="6" fill="#FF6B6B"/><rect x="226" y="98" width="30" height="22" rx="5" fill="#FF9F1C"/><g class="a-grow"><path d="M241 98V64" stroke="#2EA66B" stroke-width="5" stroke-linecap="round"/><ellipse cx="228" cy="68" rx="14" ry="8" fill="#35E08A" transform="rotate(-30 228 68)"/><ellipse cx="254" cy="60" rx="14" ry="8" fill="#35E08A" transform="rotate(30 254 60)"/></g>',
+jeux:'<g class="a-bob"><g class="a-spin"><rect x="60" y="42" width="42" height="42" rx="8" fill="#fff"/><circle cx="72" cy="54" r="4" fill="#1B1B3A"/><circle cx="90" cy="54" r="4" fill="#1B1B3A"/><circle cx="81" cy="63" r="4" fill="#1B1B3A"/><circle cx="72" cy="74" r="4" fill="#1B1B3A"/><circle cx="90" cy="74" r="4" fill="#1B1B3A"/></g></g><g class="a-bob" style="animation-delay:.8s"><rect x="112" y="76" width="34" height="34" rx="7" fill="#FFD23F" transform="rotate(14 129 93)"/><circle cx="124" cy="86" r="3.500" fill="#1B1B3A"/><circle cx="136" cy="100" r="3.500" fill="#1B1B3A"/></g><g class="a-pulse"><polygon points="208,34 234,34 252,52 252,78 234,96 208,96 190,78 190,52" fill="#E63946"/><rect x="205" y="58" width="42" height="12" rx="4" fill="#fff"/></g><circle class="a-fall" cx="168" cy="40" r="7" fill="#FFB703"/><circle class="a-fall" style="animation-delay:1.1s" cx="272" cy="40" r="6" fill="#FFB703"/>',
+cannabis:'<g class="a-gone"><path d="M80 112V70M80 86c-14-4-24-14-26-28 14 2 24 10 26 22M80 86c14-4 24-14 26-28-14 2-24 10-26 22M80 100c-12-2-20-8-24-18 12 0 20 6 24 14M80 100c12-2 20-8 24-18-12 0-20 6-24 14" fill="#2EA66B" stroke="#2EA66B" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></g><circle class="a-rise" cx="86" cy="60" r="7" fill="#fff" fill-opacity=".8"/><circle class="a-rise" style="animation-delay:1.2s" cx="74" cy="66" r="9" fill="#fff" fill-opacity=".7"/><g class="a-sun"><circle cx="232" cy="52" r="20" fill="#FFD23F"/><g class="a-spin"><path d="M232 18v10M232 76v10M198 52h10M256 52h10M208 28l7 7M249 69l7 7M256 28l-7 7M215 69l-7 7" stroke="#FFB703" stroke-width="4" stroke-linecap="round"/></g></g><g class="a-grow"><path d="M170 118V88" stroke="#2EA66B" stroke-width="5" stroke-linecap="round"/><ellipse cx="158" cy="90" rx="13" ry="7" fill="#35E08A" transform="rotate(-30 158 90)"/><ellipse cx="183" cy="84" rx="13" ry="7" fill="#35E08A" transform="rotate(30 183 84)"/></g>',
+sucre:'<g class="a-gone"><circle cx="92" cy="74" r="32" fill="#FF8FB1"/><circle cx="92" cy="74" r="11" fill="var(--card,#fff)"/><path d="M74 58l6 3M104 56l-3 6M112 80l-6-2M76 90l5-4M96 100l1-6" stroke="#FFF" stroke-width="3.500" stroke-linecap="round"/></g><g class="a-come"><circle cx="190" cy="80" r="28" fill="#E63946"/><path d="M190 52c0-8 5-13 12-14" stroke="#7A4B1F" stroke-width="4" stroke-linecap="round" fill="none"/><ellipse cx="204" cy="44" rx="10" ry="5" fill="#35E08A" transform="rotate(-25 204 44)"/></g><path d="M236 70c10 12 10 26 0 34-10-8-10-22 0-34z" class="a-bob" fill="#4FC3F7"/>',
+alim:'<ellipse cx="150" cy="100" rx="78" ry="16" fill="#fff"/><ellipse cx="150" cy="96" rx="58" ry="10" fill="#EAF2FF"/><g class="a-pop4" style="animation-delay:0s"><circle cx="118" cy="82" r="10" fill="#2EA66B"/><circle cx="128" cy="76" r="9" fill="#35E08A"/><rect x="121" y="84" width="6" height="12" rx="3" fill="#2EA66B"/></g><g class="a-pop4" style="animation-delay:.25s"><circle cx="156" cy="84" r="14" fill="#E63946"/><path d="M156 70c0-5 3-8 8-9" stroke="#2EA66B" stroke-width="3.500" stroke-linecap="round" fill="none"/></g><g class="a-pop4" style="animation-delay:.5s"><path d="M180 96l22-6-6-20z" fill="#FF9F1C"/></g><path class="a-rise" d="M120 56c-6-6 6-10 0-16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path class="a-rise" style="animation-delay:1s" d="M150 52c-6-6 6-10 0-16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><g class="a-sway"><rect x="238" y="40" width="5" height="64" rx="2.500" fill="#B0B8C9"/><path d="M232 40v16h17V40" fill="none" stroke="#B0B8C9" stroke-width="4"/></g>',
+depenses:'<g class="a-sway" style="transform-origin:50% 100%"><path d="M52 58h56l6 62H46z" fill="#FF6B6B"/><path d="M68 58c0-14 8-20 12-20s12 6 12 20" fill="none" stroke="#C0392B" stroke-width="5"/><path d="M46 52l68 76" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".9"/></g><g><circle cx="158" cy="42" r="22" fill="#fff"/><path d="M158 26v16" stroke="#1B1B3A" stroke-width="3.500" stroke-linecap="round"/><g class="a-spin" style="animation-duration:6s"><path d="M158 42h12" stroke="#E63946" stroke-width="3.500" stroke-linecap="round"/></g></g><path d="M208 56h48v60a6 6 0 0 1-6 6h-36a6 6 0 0 1-6-6z" fill="#fff" fill-opacity=".7"/><rect class="a-fill" x="212" y="94" width="40" height="24" rx="3" fill="#FFB703"/><circle class="a-fall" cx="232" cy="40" r="7" fill="#FFB703"/><circle class="a-fall" style="animation-delay:.9s" cx="222" cy="36" r="6" fill="#FFB703"/>',
+bouger:'<path class="a-spin" d="M242 20v10M242 54v10M218 42h10M256 42h10" stroke="#FFB703" stroke-width="4" stroke-linecap="round"/><circle cx="242" cy="42" r="14" fill="#FFD23F"/><g class="a-ground"><path d="M0 124h30M70 124h30M140 124h30M210 124h30M280 124h30" stroke="#1B1B3A" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/></g><g class="vb a-legA" style="transform-origin:150px 90px"><rect x="144" y="88" width="12" height="34" rx="6" fill="#2A63C9"/></g><g class="vb a-legB" style="transform-origin:150px 90px"><rect x="144" y="88" width="12" height="34" rx="6" fill="#3A86FF"/></g><rect x="136" y="52" width="28" height="42" rx="13" fill="#FF9F1C"/><g class="vb a-legB" style="transform-origin:150px 62px"><rect x="145" y="58" width="10" height="28" rx="5" fill="'+SK+'"/></g><circle cx="150" cy="40" r="13" fill="'+SK+'"/><path d="M137 38a13 13 0 0 1 26 0c-6-6-20-6-26 0z" fill="#3B2A5A"/><path class="a-pulse" d="M196 40c-6-8-18-2-10 8l10 9 10-9c8-10-4-16-10-8z" fill="#FF6B6B"/>',
+sommeil:'<g class="a-bob"><path d="M232 28a26 26 0 1 0 12 48 22 22 0 0 1-12-48z" fill="#FFE08A"/></g>'+star(60,32,0)+star(110,22,.7)+star(190,36,1.3)+star(270,96,.4)+'<rect x="44" y="82" width="170" height="30" rx="8" fill="#5B6CFF"/><rect x="44" y="70" width="12" height="52" rx="5" fill="#3A46C8"/><rect x="62" y="70" width="34" height="16" rx="8" fill="#fff"/><circle cx="78" cy="68" r="11" fill="'+SK+'"/><path d="M96 82h112a6 6 0 0 1 6 6v6H96z" fill="#8A97FF"/><text class="a-rise" x="112" y="64" font-family="Fredoka,Nunito,sans-serif" font-weight="800" font-size="18" fill="#fff">Z</text><text class="a-rise" style="animation-delay:1.1s" x="132" y="50" font-family="Fredoka,Nunito,sans-serif" font-weight="800" font-size="14" fill="#fff">z</text>',
+strict:'<circle class="a-ring" cx="150" cy="68" r="34" fill="none" stroke="#FF6B6B" stroke-width="4"/><circle class="a-ring" style="animation-delay:.8s" cx="150" cy="68" r="34" fill="none" stroke="#FF6B6B" stroke-width="4"/><path class="a-pulse" d="M150 106S112 84 106 62c-4-16 8-28 22-28 10 0 18 6 22 14 4-8 12-14 22-14 14 0 26 12 22 28-6 22-44 44-44 44z" fill="#FF6B6B"/><path class="a-rise" d="M78 70c-4-6-13-1-7 6l7 7 7-7c6-7-3-12-7-6z" fill="#FF8FB1"/><path class="a-rise" style="animation-delay:1.2s" d="M232 60c-4-6-13-1-7 6l7 7 7-7c6-7-3-12-7-6z" fill="#FF8FB1"/>'+star(60,30,.2)+star(250,28,.9),
+reco:pr(58,58,'#3A86FF')+pr(242,58,'#FF9F1C')+'<g class="a-bob"><rect x="74" y="80" width="26" height="9" rx="4.500" fill="'+SK+'"/><rect x="200" y="80" width="26" height="9" rx="4.500" fill="'+SK+'"/></g><path class="a-meetL" d="M100 52c-4-6-13-1-7 6l7 7 7-7c6-7-3-12-7-6z" fill="#FF6B6B"/><path class="a-meetR" d="M200 52c-4-6-13-1-7 6l7 7 7-7c6-7-3-12-7-6z" fill="#FF6B6B"/><path class="a-pop4" d="M150 80c-8-12-26-4-14 12l14 14 14-14c12-16-6-24-14-12z" fill="#E63946"/>',
+entre:'<g class="a-launch"><path d="M150 18c16 14 20 36 18 62h-36c-2-26 2-48 18-62z" fill="#fff"/><path d="M150 18c10 10 15 22 17 36h-34c2-14 7-26 17-36z" fill="#FF6B6B"/><circle cx="150" cy="62" r="9" fill="#3A86FF" stroke="#1B1B3A" stroke-width="3"/><path d="M132 80l-14 16 14-4zM168 80l14 16-14-4z" fill="#FF6B6B"/><g class="a-flame"><path d="M142 82h16l-8 28z" fill="#FFB703"/></g></g><circle class="a-fall" style="animation-duration:1.1s" cx="70" cy="40" r="2.500" fill="#fff"/><circle class="a-fall" style="animation-duration:1.4s;animation-delay:.4s" cx="230" cy="30" r="3" fill="#fff"/><circle class="a-fall" style="animation-duration:1.2s;animation-delay:.7s" cx="268" cy="60" r="2.500" fill="#fff"/><circle class="a-fall" style="animation-duration:1.3s;animation-delay:.2s" cx="36" cy="70" r="3" fill="#fff"/><ellipse cx="100" cy="122" rx="30" ry="9" fill="#fff" fill-opacity=".8"/><ellipse cx="200" cy="122" rx="34" ry="9" fill="#fff" fill-opacity=".8"/>',
+autre:'<rect x="60" y="100" width="40" height="22" rx="3" fill="#8338EC"/><rect x="100" y="86" width="40" height="36" rx="3" fill="#6A4FE8"/><rect x="140" y="72" width="40" height="50" rx="3" fill="#4F6FF0"/><rect x="180" y="58" width="40" height="64" rx="3" fill="#3A86FF"/><circle class="a-hop" cx="80" cy="90" r="9" fill="#FFB703"/><path d="M212 58V26" stroke="#1B1B3A" stroke-width="4" stroke-linecap="round"/><path class="a-wave" d="M214 26h26l-8 8 8 8h-26z" fill="#FF6B6B"/>'+star(40,40,0)+star(260,90,.8)
+};
+function pict(k,cls){var c=GC[k]||'violet',s=PIC[k]||PIC.autre;return '<div class="art pic c-'+c+(cls?' '+cls:'')+'" aria-hidden="true"><svg viewBox="0 0 300 140"><rect class="bg" width="300" height="140"/><ellipse cx="150" cy="126" rx="130" ry="7" fill="#1B1B3A" opacity=".08"/>'+s+'</svg></div>'}
+function art(k){return pict(k,'big')}
+function art0(k){
  var H='M12 21s-7.5-4.6-9.5-9.2C1.3 8.6 3 5.5 6.2 5.5c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.2 0 4.9 3.100 3.700 6.300C19.500 16.400 12 21 12 21z';
  var o='<div class="art" aria-hidden="true"><svg viewBox="0 0 300 140"><defs><linearGradient id="abg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6A28D8"/><stop offset=".6" stop-color="#3A86FF"/><stop offset="1" stop-color="#22B8AE"/></linearGradient><radialGradient id="agl"><stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="300" height="140" fill="url(#abg)"/><circle class="aglow" cx="150" cy="70" r="72" fill="url(#agl)"/><ellipse class="aorb" cx="150" cy="70" rx="122" ry="46" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="3 8"/><g fill="#fff"><circle class="ast" cx="28" cy="24" r="2.4"/><circle class="ast" style="animation-delay:.8s" cx="272" cy="28" r="2"/><circle class="ast" style="animation-delay:1.6s" cx="34" cy="118" r="2"/><circle class="ast" style="animation-delay:2.2s" cx="268" cy="116" r="2.6"/><circle class="ast" style="animation-delay:1.2s" cx="205" cy="16" r="1.8"/></g>';
  if(k==='tabac'){o+='<g class="fl"><ellipse cx="115" cy="72" rx="30" ry="42" fill="#2EC4B6"/><ellipse cx="185" cy="72" rx="30" ry="42" fill="#3A86FF"/><rect x="144" y="22" width="12" height="46" rx="6" fill="#1B1B3A"/></g><circle cx="45" cy="38" r="10" fill="#FFFFFF" opacity=".8"/><circle cx="256" cy="52" r="14" fill="#FFFFFF" opacity=".8"/><circle cx="240" cy="110" r="8" fill="#FF9F1C"/><circle cx="60" cy="104" r="12" fill="#FF6B6B"/>'}
@@ -661,10 +839,10 @@ V.org0=function(){
    '<button class="btn" data-act="osend">Envoyer ma demande</button>';
 };
 V.start=function(){
-  var chips='';Object.keys(GOALS).forEach(function(k){chips+='<button class="chip" data-act="goal:'+k+'" aria-pressed="'+(startKey===k)+'">'+GOALS[k]+'</button>'});
-  chips+='<button class="chip" data-act="goal:autre" aria-pressed="'+(startKey==='autre')+'">Autre chose</button>';
+  var chips='';Object.keys(GOALS).forEach(function(k){chips+='<button class="gpick" data-act="goal:'+k+'" aria-pressed="'+(startKey===k)+'">'+pict(k)+'<span class="gl">'+GOALS[k]+'</span></button>'});
+  chips+='<button class="gpick" data-act="goal:autre" aria-pressed="'+(startKey==='autre')+'">'+pict('autre')+'<span class="gl">Autre chose</span></button>';
   return '<div class="top">'+logo()+'</div><h1>Quel est votre « impossible » ?</h1><p class="muted">Celui que vous vous répétez : « je n’y arriverai jamais ».</p>'+
-   '<div class="chips" role="group" aria-label="Choisir un objectif">'+chips+'</div>'+
+   '<div class="gpicks" role="group" aria-label="Choisir un objectif">'+chips+'</div>'+
    '<div id="own" '+(startKey==='autre'?'':'hidden')+'><input id="goalIn" type="text" maxlength="80" placeholder="Écrivez le vôtre" aria-label="Votre objectif" value="'+esc(startText)+'"></div>'+
    '<button class="btn" data-act="tobarre">Continuer</button>';
 };
@@ -678,7 +856,7 @@ V.barre=function(){
 V.pas=function(){
   var st=STEPS[S.gkey]||STEPS.autre,done=S.days[today()]||[],c='';
   st.forEach(function(t,i){var d=done.indexOf(i)>-1;c+='<button class="step'+(d?' done':'')+'" data-act="step:'+i+'" aria-pressed="'+d+'"><span class="box">'+(d?'✓':'')+'</span><span class="t">'+t+'</span></button>'});
-  return head('Pas du jour')+'<p class="muted">Un tout petit geste suffit. Chaque pas fait vaut 10 Éclats.</p><button class="btn alt" data-act="v:cons">Voir les conseils des spécialistes</button><div class="feed">'+c+'</div>'+
+  return head('Pas du jour')+pict(S.gkey,'big')+'<p class="muted">Un tout petit geste suffit. Chaque pas fait vaut 10 Éclats.</p><button class="btn alt" data-act="v:cons">Voir les conseils des spécialistes</button><div class="feed">'+c+'</div>'+
    '<div class="card"><strong>'+done.length+' sur '+st.length+' aujourd’hui</strong><div class="bar" aria-hidden="true"><i style="width:'+Math.round(done.length/st.length*100)+'%"></i></div><span class="small muted">'+streak()+' jour'+(streak()>1?'s':'')+' d’affilée</span></div>';
 };
 V.obj=function(){
