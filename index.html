@@ -586,6 +586,28 @@ h1.big{font-size:34px;line-height:1.05;margin:2px 0 0}
 .pic *{transform-box:fill-box;transform-origin:center}
 .pic g[transform]{transform-box:view-box;transform-origin:0 0}
 @media (prefers-reduced-motion:reduce){.s-cig,.s-gone,.s-dim,.s-sway2,.s-meetL,.s-meetR,.s-launch,.s-flame2,.s-beat,.s-coin,.s-ground{animation:none}.s-gone{opacity:.2}}
+/* ===== v17 : mode test ===== */
+#fbfab{position:fixed;right:14px;bottom:16px;z-index:35;display:flex;align-items:center;gap:7px;min-height:46px;padding:0 16px 0 13px;border-radius:999px;border:0;color:#fff;font:800 15px var(--font-d);background:linear-gradient(145deg,#8338EC,#3A86FF);box-shadow:0 5px 0 #4A1D9E,0 14px 24px -10px rgba(131,56,236,.7),inset 0 2px 0 rgba(255,255,255,.4)}
+body.hd #fbfab{bottom:102px}
+#fbfab:active{transform:translateY(4px);box-shadow:0 1px 0 #4A1D9E}
+#fbfab i{font-style:normal;min-width:20px;height:20px;border-radius:10px;background:#fff;color:#4A1D9E;font-size:12px;display:grid;place-items:center;padding:0 5px}
+#fbsheet{position:fixed;inset:0;z-index:60;background:rgba(10,10,31,.5);display:flex;align-items:flex-end;justify-content:center;animation:fbfade .25s both}
+.fbs{width:min(480px,100%);max-height:88dvh;overflow:auto;background:var(--card);color:var(--ink);border-radius:28px 28px 0 0;padding:20px 18px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px;animation:fbup .35s cubic-bezier(.2,.8,.2,1) both}
+.fbs input,.fbs textarea{width:100%}
+.fbt1{font-family:var(--font-d);font-size:20px;display:block}
+.fbh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fbh .small{display:block}
+.fbx{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:var(--ink);font-size:24px;line-height:1}
+.fbv{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fbv button{min-height:56px;border-radius:18px;border:2px solid var(--line);background:var(--glass);color:var(--ink);font:800 16px var(--font-d)}
+.fbv button[aria-pressed="true"]{border-color:#8338EC;background:color-mix(in srgb,#8338EC 14%,var(--card))}
+.stars{display:flex;gap:6px}
+.star{flex:1;min-height:52px;border-radius:16px;border:2px solid var(--line);background:var(--glass);color:var(--muted);font-size:26px}
+.star.on{color:#FFB703;border-color:#FFB703}
+@keyframes fbup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+@keyframes fbfade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.fbs,#fbsheet{animation:none}}
+.chk2.nos span:nth-child(2){text-decoration:none!important}
 </style>
 </head>
 <body>
@@ -731,8 +753,8 @@ function render(){
   if(v==='bon')app.insertAdjacentHTML('beforeend','<button class="btn alt" data-act="v:org">Vous êtes une organisation ? Devenez partenaire</button>');
   var nd=['intro','charte','compte','start','barre','banni'].indexOf(v)>-1,dk=document.getElementById('dock');
   if(!dk){dk=document.createElement('nav');dk.id='dock';dk.setAttribute('aria-label','Navigation');document.body.appendChild(dk)}
-  dk.hidden=nd;trans(v);document.body.classList.toggle('hd',!nd);if(!nd)dk.innerHTML=dockHtml(v);wipeGo(v);
-  if(v==='moi'&&sb&&DB.user){if(DB.prof&&DB.prof.role==='admin')app.insertAdjacentHTML('beforeend','<button class="btn" data-act="v:admin">Modération</button>');app.insertAdjacentHTML('beforeend','<button class="btn alt" data-act="logout">Me déconnecter</button>');app.insertAdjacentHTML('beforeend','<button class="link" data-act="delacc">Supprimer mon compte et mes données</button>')}
+  dk.hidden=nd;trans(v);document.body.classList.toggle('hd',!nd);if(!nd)dk.innerHTML=dockHtml(v);wipeGo(v);fbRender();
+  if(v==='moi'&&sb&&DB.user){if(DB.prof&&DB.prof.role==='admin')app.insertAdjacentHTML('beforeend','<button class="btn" data-act="v:admin">Modération</button>');app.insertAdjacentHTML('beforeend','<button class="btn alt" data-act="v:retours">Retours testeurs</button>');app.insertAdjacentHTML('beforeend','<button class="btn alt" data-act="logout">Me déconnecter</button>');app.insertAdjacentHTML('beforeend','<button class="link" data-act="delacc">Supprimer mon compte et mes données</button>')}
   if(['sou','ins','par','org','admin'].indexOf(v)>-1)loadView(v);
   if(lastE!==null&&lastE!==S.eclats)all('.eclats',function(e){e.classList.add('bump')});
   lastE=S.eclats;
@@ -753,7 +775,7 @@ V.moi=function(){var t='';try{t=localStorage.getItem('impossible-theme')||''}cat
   var p=(typeof DB!=='undefined'&&DB.prof&&DB.prof.pseudo)||'',em=(typeof DB!=='undefined'&&DB.user&&DB.user.email)||'';
   return head('Moi')+'<div class="card who"><span class="av">'+esc((p||'M').charAt(0).toUpperCase())+'</span><div><b>'+esc(p||'Membre')+'</b><span class="small muted">'+esc(em)+'</span></div></div>'+
    '<div class="card"><strong>Apparence</strong><div class="thm"><button class="chip" data-act="theme:auto" aria-pressed="'+(t===''?'true':'false')+'">Auto</button><button class="chip" data-act="theme:light" aria-pressed="'+(t==='light'?'true':'false')+'">Clair</button><button class="chip" data-act="theme:dark" aria-pressed="'+(t==='dark'?'true':'false')+'">Sombre</button></div></div>'+
-   urgCard()+privCard()+'<button class="btn alt" data-act="v:charte">Relire la charte de respect</button><button class="btn alt" data-act="intro">Revoir l’introduction</button><button class="btn alt" data-act="reset">Recommencer à zéro</button>'};
+   urgCard()+privCard()+testCard()+'<button class="btn alt" data-act="v:charte">Relire la charte de respect</button><button class="btn alt" data-act="intro">Revoir l’introduction</button><button class="btn alt" data-act="reset">Recommencer à zéro</button>'};
 V.hubE=function(){
   return '<div class="top">'+logo()+'<button class="eclats" data-act="v:bon">'+S.eclats+' Éclats</button></div><h1 class="big">Entraide</h1><p class="muted">Ensemble, l’impossible devient possible.</p>'+scn('hubE')+
    '<div class="lst">'+['sem','sou','ins','mon'].map(lrow).join('')+'</div>'+
@@ -1296,6 +1318,74 @@ function setPIC(){var p=PP(),W='#fff',D='#3B2F33';
 setPIC();
 function privCard(){return '<div class="card"><strong>Vos données</strong><span class="small">Sur votre téléphone : votre progression. Si vous avez un compte, nous enregistrons aussi votre e-mail, votre pseudo, votre objectif, vos pas validés et vos messages, pour faire fonctionner l’entraide. Vous pouvez supprimer votre compte et toutes ces données à tout moment depuis cette page.</span></div>'}
 
+/* ===== v17 : mode test (avis des testeurs) ===== */
+var TEST=null,FB={vote:0,tags:[]},FBF={rating:0},FBD=null,FBL=0;
+function tload(){try{return JSON.parse(localStorage.getItem('impossible-test'))}catch(e){return null}}
+function tsave(){try{localStorage.setItem('impossible-test',JSON.stringify(TEST))}catch(e){}}
+function trid(){return 't'+Math.random().toString(36).slice(2,10)}
+(function(){TEST=tload();var q=(location.search||'')+(location.hash||'');
+  if(/[?&#]test=0/.test(q)){TEST=null;try{localStorage.removeItem('impossible-test')}catch(e){}return}
+  if(/[?&#]test(=1|&|$)/.test(q)&&!TEST){TEST={id:trid(),name:'',done:{},sent:0,final:0,welcomed:0};tsave()}})();
+var SN={'intro':'Introduction','charte':'Charte de respect','compte':'Création de compte','start':'Choix de l’objectif','barre':'Barrer le IM','home':'Accueil','hubE':'Entraide','hubP':'Parcours','moi':'Moi','pas':'Pas du jour','obj':'Objectif','cons':'Conseils','sem':'Semblables','sou':'Soutien','ins':'Inspirations','bon':'Bonus','mon':'Le monde','evo':'Évolution','par':'Organisations','org':'Inscrire une organisation','sos':'Envie de craquer','craque':'J’ai craqué','test':'Mon test','banni':'Compte suspendu','admin':'Modération'};
+function scrKey(){return S.view==='intro'?'intro-'+(introIdx+1):S.view}
+function scrName(k){var b=k.indexOf('intro-')===0?'intro':k;return (SN[b]||b)+(k.indexOf('intro-')===0?' (écran '+k.slice(6)+' sur 6)':'')}
+function fbSend(row,cb){row.tester_id=TEST.id;row.tester_name=TEST.name||null;row.device=(navigator.userAgent||'').slice(0,190);
+  if(!sb){cb(false);return}
+  sb.from('feedback').insert(row).then(function(r){cb(!r.error)},function(){cb(false)})}
+function fbClose(){var e=document.getElementById('fbsheet');if(e)e.remove()}
+function fbOverlay(inner,label){fbClose();var o=document.createElement('div');o.id='fbsheet';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label',label);
+  o.innerHTML='<div class="fbs">'+inner+'</div>';o.addEventListener('click',function(e){if(e.target===o)fbClose()});document.body.appendChild(o);return o}
+function fbWelcome(){var o=fbOverlay('<b class="fbt1">Bienvenue, testeur</b><p class="muted">Merci de tester Impossible. Sur chaque écran, touchez la bulle « Avis » pour dire ce que vous aimez ou non, ce qu’il faudrait ajouter ou enlever. À la fin, vous donnerez une note.</p><label class="muted small" for="fbn">Votre prénom (facultatif)</label><input id="fbn" type="text" maxlength="40" autocomplete="given-name" placeholder="Prénom"><button class="btn" id="fbgo">Commencer</button>','Bienvenue');
+  o.querySelector('#fbgo').addEventListener('click',function(){TEST.name=(document.getElementById('fbn').value||'').trim().slice(0,40);TEST.welcomed=1;tsave();fbClose()})}
+function fbOpen(){if(!TEST)return;FB={vote:0,tags:[]};var k=scrKey(),T=['À ajouter','À enlever','Pas clair','Trop chargé','Joli','Utile'];
+  var o=fbOverlay('<div class="fbh"><div><b class="fbt1">Votre avis sur cet écran</b><span class="small muted">'+esc(scrName(k))+'</span></div><button class="fbx" aria-label="Fermer">×</button></div>'+
+   '<div class="fbv"><button data-v="1" aria-pressed="false">👍 J’aime</button><button data-v="-1" aria-pressed="false">👎 Je n’aime pas</button></div>'+
+   '<div class="thm" style="flex-wrap:wrap">'+T.map(function(t){return '<button class="chip" data-t="'+t+'" aria-pressed="false">'+t+'</button>'}).join('')+'</div>'+
+   '<textarea id="fbc" maxlength="1500" placeholder="Dites-nous en plus. Vous pouvez dicter avec le micro du clavier."></textarea><button class="btn" id="fbsend">Envoyer</button><button class="link" id="fbprog">Ma progression et la note finale</button>','Donner mon avis');
+  o.querySelector('.fbx').addEventListener('click',fbClose);
+  [].forEach.call(o.querySelectorAll('.fbv button'),function(b){b.addEventListener('click',function(){FB.vote=+b.getAttribute('data-v');[].forEach.call(o.querySelectorAll('.fbv button'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})})});
+  [].forEach.call(o.querySelectorAll('.chip'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t'),i=FB.tags.indexOf(t);if(i>-1)FB.tags.splice(i,1);else FB.tags.push(t);b.setAttribute('aria-pressed',i>-1?'false':'true')})});
+  o.querySelector('#fbprog').addEventListener('click',function(){fbClose();go('test')});
+  o.querySelector('#fbsend').addEventListener('click',function(){var c=(document.getElementById('fbc').value||'').trim();if(!FB.vote&&!c&&!FB.tags.length){toast('Choisissez J’aime, Je n’aime pas, ou écrivez un mot');return}
+    var btn=this;btn.disabled=true;fbSend({kind:'screen',screen:k,vote:FB.vote||null,tags:FB.tags.length?FB.tags:null,comment:c||null},function(ok){btn.disabled=false;
+      if(!ok){toast('Envoi impossible. Vérifiez la connexion et réessayez.');return}
+      TEST.done[k]=1;TEST.sent=(TEST.sent||0)+1;tsave();fbClose();toast('Merci, votre avis est envoyé');fbRender()})})}
+function fbRender(){var b=document.getElementById('fbfab');
+  if(!TEST){if(b)b.remove();return}
+  if(!b){b=document.createElement('button');b.id='fbfab';b.type='button';b.addEventListener('click',fbOpen);document.body.appendChild(b)}
+  b.setAttribute('aria-label','Donner mon avis sur cet écran');b.innerHTML='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.600 7.100L4 20l1-4.600A8 8 0 1 1 21 12z"/></svg><span>Avis</span>'+(TEST.sent?'<i>'+TEST.sent+'</i>':'');
+  if(!TEST.welcomed&&!document.getElementById('fbsheet'))fbWelcome()}
+var REV=[['intro-1','Introduction','intro'],['charte','Charte de respect','v:charte'],['start','Choix de l’objectif','v:start'],['home','Accueil','home'],['pas','Pas du jour','v:pas'],['hubP','Parcours','v:hubP'],['hubE','Entraide','v:hubE'],['sos','Envie de craquer','v:sos'],['moi','Moi','v:moi']];
+SC.test=function(){var p=PP();return bust(84,84,.85,p[1],0)+bust(216,84,.85,p[6],.2)+ibub(150,40,15,'#F5CB3C','star',.6)+ibub(150,96,11,'#9DB8EE','chat',1)};
+SCN.test='violet';SCP.test='#E6DEF5';
+V.test=function(){
+  var rows=REV.map(function(r){var done=r[0]==='intro-1'?Object.keys(TEST&&TEST.done||{}).some(function(k){return k.indexOf('intro-')===0}):!!(TEST&&TEST.done[r[0]]);
+    return '<button class="chk2 nos'+(done?' ok':'')+'" data-act="'+r[2]+'"><span class="tk">'+(done?'✓':'')+'</span><span>'+r[1]+'</span><span class="chev" aria-hidden="true">›</span></button>'}).join('');
+  var nd=REV.filter(function(r){return r[0]==='intro-1'?Object.keys(TEST&&TEST.done||{}).some(function(k){return k.indexOf('intro-')===0}):!!(TEST&&TEST.done[r[0]])}).length;
+  var stars=[1,2,3,4,5].map(function(n){return '<button class="star'+(FBF.rating>=n?' on':'')+'" data-act="star:'+n+'" aria-label="'+n+' sur 5" aria-pressed="'+(FBF.rating===n)+'">★</button>'}).join('');
+  var fin=TEST&&TEST.final?'<div class="card c-teal"><strong style="font-size:19px">Merci, votre avis final est bien reçu.</strong><span class="muted small">Vous pouvez continuer à utiliser l’app et envoyer d’autres avis avec la bulle « Avis ».</span><button class="btn" data-act="share">Inviter un proche à tester</button></div>':
+   '<div class="card"><strong>Votre note finale</strong><div class="stars" role="group" aria-label="Note sur 5">'+stars+'</div><label class="small muted" for="fl">Ce que vous avez préféré</label><textarea id="fl" maxlength="1500" placeholder="Ce qui vous a plu"></textarea><label class="small muted" for="fd">Ce qui vous a gêné ou manqué</label><textarea id="fd" maxlength="1500" placeholder="Ce qu’il faudrait changer, ajouter ou enlever"></textarea><button class="btn" data-act="fbfinal">Envoyer mon avis final</button></div>';
+  return head('Mon test')+'<p class="muted">Parcourez ces écrans et donnez votre avis avec la bulle « Avis ». Rien n’est obligatoire.</p><div class="card"><div class="row sb"><strong>Écrans commentés</strong><span class="small muted">'+nd+' sur '+REV.length+'</span></div>'+rows+'</div>'+fin+
+   '<button class="link" data-act="fbquit">Quitter le mode test</button>'};
+function fbFinal(){if(!FBF.rating){toast('Choisissez une note de 1 à 5');return}
+  var l=(document.getElementById('fl')||{}).value||'',d=(document.getElementById('fd')||{}).value||'';
+  fbSend({kind:'final',rating:FBF.rating,liked:l.trim()||null,disliked:d.trim()||null},function(ok){if(!ok){toast('Envoi impossible. Réessayez.');return}TEST.final=1;tsave();confetti(24);FBF={rating:0};render()})}
+function testCard(){return TEST?'<button class="lrow c-violet" data-act="v:test"><span class="ic">'+svg(ICO.ins)+'</span><span class="lt"><b>Mon test</b><span>Ma progression et ma note finale</span></span><span class="chev" aria-hidden="true">›</span></button>':''}
+/* retours (administrateur) */
+V.retours=function(){
+  var adm=typeof DB!=='undefined'&&DB.prof&&DB.prof.role==='admin';
+  if(!adm)return head('Retours testeurs')+'<p class="muted">Réservé à l’administrateur.</p>';
+  if(!FBD&&!FBL&&sb){FBL=1;sb.from('feedback').select('*').order('created_at',{ascending:false}).limit(500).then(function(r){FBL=0;FBD=r.error?[]:(r.data||[]);if(S.view==='retours')render()})}
+  if(!FBD)return head('Retours testeurs')+'<div class="sk" style="height:96px;border-radius:22px"></div><div class="sk" style="height:96px;border-radius:22px"></div>';
+  var rows=FBD,people={},fin=[],per={};
+  rows.forEach(function(r){people[r.tester_id]=1;if(r.kind==='final')fin.push(r);else{var p=per[r.screen]=per[r.screen]||{up:0,dn:0,items:[]};if(r.vote===1)p.up++;if(r.vote===-1)p.dn++;p.items.push(r)}});
+  var avg=fin.length?(fin.reduce(function(a,r){return a+r.rating},0)/fin.length).toFixed(1):'–';
+  var sum='<div class="stat"><div class="card"><b>'+Object.keys(people).length+'</b><span class="small muted">testeurs</span></div><div class="card"><b>'+avg+'</b><span class="small muted">note moyenne sur 5</span></div><div class="card"><b>'+rows.length+'</b><span class="small muted">retours</span></div><div class="card"><b>'+fin.length+'</b><span class="small muted">avis finaux</span></div></div>';
+  var scr=Object.keys(per).sort(function(a,b){return per[b].items.length-per[a].items.length}).map(function(k){var p=per[k];
+    return '<div class="card"><div class="row sb"><strong>'+esc(scrName(k))+'</strong><span class="small">👍 '+p.up+' · 👎 '+p.dn+'</span></div>'+p.items.filter(function(r){return r.comment||r.tags}).map(function(r){return '<span class="small">'+(r.vote===1?'👍 ':r.vote===-1?'👎 ':'')+(r.tags?'['+esc(r.tags.join(', '))+'] ':'')+esc(r.comment||'')+' <span class="muted">— '+esc(r.tester_name||'Anonyme')+'</span></span>'}).join('')+'</div>'}).join('');
+  var fl=fin.map(function(r){return '<div class="card"><div class="row sb"><strong>'+esc(r.tester_name||'Anonyme')+'</strong><span>'+'★'.repeat(r.rating)+'☆'.repeat(5-r.rating)+'</span></div>'+(r.liked?'<span class="small"><b>Aimé :</b> '+esc(r.liked)+'</span>':'')+(r.disliked?'<span class="small"><b>À changer :</b> '+esc(r.disliked)+'</span>':'')+'</div>'}).join('');
+  return head('Retours testeurs')+sum+(fl?'<h3>Avis finaux</h3><div class="feed">'+fl+'</div>':'')+'<h3>Écran par écran</h3><div class="feed">'+(scr||'<p class="muted">Aucun retour pour l’instant.</p>')+'</div><button class="btn alt" data-act="fbreload">Actualiser</button>'};
+
 function art(k){return pict(k,'big')}
 function art0(k){
  var H='M12 21s-7.5-4.6-9.5-9.2C1.3 8.6 3 5.5 6.2 5.5c2 0 3.2 1 3.8 2 .6-1 1.8-2 3.8-2 3.2 0 4.9 3.100 3.700 6.300C19.500 16.400 12 21 12 21z';
@@ -1709,6 +1799,10 @@ document.addEventListener('click',function(ev){
   if(k==='intro'){introIdx=0;S.view='intro';return render()}
   if(k==='theme'){try{if(x==='auto')localStorage.removeItem('impossible-theme');else localStorage.setItem('impossible-theme',x)}catch(e){}if(x==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',x);return render()}
   if(k==='sosgo'){return sosRun()}
+  if(k==='star'){FBF.rating=+x;return render()}
+  if(k==='fbfinal')return fbFinal();
+  if(k==='fbreload'){FBD=null;return render()}
+  if(k==='fbquit'){TEST=null;try{localStorage.removeItem('impossible-test')}catch(e){}fbRender();return go('moi')}
   if(k==='slip'){S.slipWhy=+x;S.slips=S.slips||[];S.slips.push({d:today(),w:+x});save();return render()}
   if(k==='share'){S.shared=1;save();var u=location.href.split('#')[0],tx='Rejoignez-moi sur Impossible : l’entraide pour les objectifs qu’on croit impossibles.';
     if(navigator.share){navigator.share({title:'Impossible',text:tx,url:u}).catch(function(){})}
